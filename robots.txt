@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://orangesai.com/sitemap.xml
+
+# 给 agent 看的第一方索引
+# llms.txt: https://orangesai.com/llms.txt
