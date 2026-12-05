@@ -180,7 +180,8 @@
     margin: clamp(10px, 2vh, 22px) 0 clamp(22px, 4vh, 40px);
   }
   .facts { display: grid; gap: 2px; font-size: 1rem; max-width: 30em; }
-  .facts time { font-family: var(--mono); font-size: .86em; margin-left: .7em; font-variant-numeric: tabular-nums; }
+  .facts time { font-family: var(--mono); font-size: .86em; margin-left: .8em; font-variant-numeric: tabular-nums; }
+  .facts time #ss { color: var(--faint); }
   .js .hero .en, .js .facts { opacity: 0; animation: fade 1.1s .55s var(--ease) forwards; }
   .js .facts { animation-delay: .7s; }
   @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -318,7 +319,7 @@
         <li>前 MiniMax 海螺 AI 产品负责人</li>
         <li>更前，在 BOSS 直聘、兰亭集势、三星电子做 PM</li>
         <li>公众号，橘AI</li>
-        <li>常驻北京<time id="clock"></time></li>
+        <li>常驻北京<time id="clock"><span id="hm"></span><span id="ss"></span></time></li>
       </ul>
     </div>
 
@@ -507,7 +508,10 @@
   var clock = document.getElementById('clock');
   function now() {
     try {
-      clock.textContent = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+      var parts = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+      var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      document.getElementById('hm').textContent = get('hour') + ':' + get('minute');
+      document.getElementById('ss').textContent = ':' + get('second');
     } catch (e) {}
   }
   now(); setInterval(now, 1000);
