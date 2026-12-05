@@ -2,7 +2,7 @@
 
 > 橘子（英文名 Leo Feng，X @oran_ge）。Cola 创始人 & CEO，前 MiniMax 海螺 AI 产品负责人，更早前在 BOSS 直聘、兰亭集势、三星电子做产品经理。公众号「橘AI」，播客「橘座」主理人，Next Token 联合主理人。常驻北京。
 
-Cola 是一个"有灵魂的操作系统"：一个住在你电脑里、记得你是谁、能跨应用替你行动的 AI agent。本站是橘子的个人主页，记录他做的产品、开源的 agent skill 和写过的文章。
+Cola 是一个"陪你成长的 AI 伙伴"：一个住在你电脑里、记得你是谁、能跨应用替你行动的 AI agent，想陪你把 AI 的进步用在自己的人生上。本站是橘子的个人主页，记录他做的产品、开源的 agent skill 和写过的文章。
 
 ## 身份
 
@@ -15,7 +15,7 @@ Cola 是一个"有灵魂的操作系统"：一个住在你电脑里、记得你�
 
 ## 主要产品
 
-- [Cola](https://colaos.ai/): 有灵魂的操作系统，个人 AI agent，能记忆、能跨应用行动。
+- [Cola](https://colaos.ai/): 陪你成长的 AI 伙伴，有长期记忆、能跨应用行动，macOS / Windows / iOS / Android 都能装。
 - [ListenHub](https://listenhub.ai/): 把文字、链接、文件变成音频、图片和视频。
 - [Labnana](https://labnana.com/): AI 图像生成工作台。
 
