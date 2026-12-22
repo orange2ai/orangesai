@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf7df">
+<meta name="description" content="三张地图，九关和声课。和像素精灵一起拖音符、弹钢琴、看吉他指法、给旋律换伴奏，练习从三和弦到副属和弦。">
+<title>和声大冒险 · 橘子的音乐练习室</title>
+<link rel="canonical" href="https://orangesai.com/music/">
+<meta property="og:title" content="和声大冒险 · 和精灵一起学和声">
+<meta property="og:description" content="从和弦构造到副属和弦，听、弹、拖动音符，收集九枚和声徽章。">
+<meta property="og:image" content="https://orangesai.com/music/poster.png">
+<meta property="og:url" content="https://orangesai.com/music/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css?v=0c667d1983"></head>
+<body data-world="0">
+<header><div class="shell">
+<div class="brand"><i class="tile" data-icon="orange"></i><h1>和声大冒险</h1></div>
+<nav id="worlds" aria-label="难度"></nav>
+<div class="tools"><button id="prizes" aria-label="徽章册与课程地图"><i class="tile" data-icon="badge"></i><span>徽章</span><b id="score">0 / 9</b></button>
+<div class="audioBox"><button id="audio" class="square" title="声音设置" aria-label="声音设置" aria-expanded="false" aria-controls="audioPanel"></button>
+<div id="audioPanel" hidden class="panel">
+<div class="between"><strong>声音设置</strong><button id="mute" class="flat">静音</button></div>
+<label for="vol">音量 <output id="vOut">68%</output></label><input id="vol" aria-label="总音量" type="range" min="0" max="100" value="68">
+<label>中文旁白 <input type="checkbox" checked id="voice"></label>
+<label>过关音效 <input type="checkbox" checked id="fx"></label>
+<p>中文旁白由 ListenHub 生成。吉他和钢琴采用合成音色。</p></div></div></div>
+</div></header>
+<main class="shell">
+<div class="route"><div class="place"><i class="tile" data-icon="map"></i><h2 id="place"></h2></div>
+<nav id="trail" aria-label="选择关卡"></nav></div>
+<div class="workspace">
+<section class="panel playfield" aria-label="和声练习区">
+<div id="scene">
+<div id="terrain"></div><canvas id="sky" width="400" height="152"></canvas><div id="mood"></div>
+<div id="skyBadge"><i></i><span></span></div>
+<button id="pet" aria-label="精灵伙伴提示"><span class="shadow"></span><span id="buddy"></span><span id="petNote">♪</span></button>
+<svg id="lines" aria-hidden="true" viewBox="0 0 400 152" preserveAspectRatio="none"></svg><div id="dots"></div>
+<div id="melody"></div><div id="mask"></div><div id="particles"></div>
+</div>
+<div id="keyboard" aria-label="自由弹奏"></div>
+<div class="console"><div class="actions" id="actions"></div>
+<div id="palette"></div></div></section>
+<aside>
+<section class="panel dialogue" id="dialogue">
+<div class="between"><div class="objective"><i data-icon="flag" class="tile" id="missionIcon"></i><h2 id="missionLabel">本关任务</h2></div><span id="partner"></span></div>
+<p id="caption" aria-live="polite"></p>
+<div class="between guide"><button class="btn gold" id="lessonPlay"></button><div id="steps" aria-label="选择讲解片段"></div><button id="next" class="flat"></button></div>
+<div id="err" role="alert"></div>
+</section>
+<section class="panel log">
+<div class="between chordHead">
+<div class="book"><i data-icon="book" class="tile"></i><h2 id="label">和弦图鉴</h2></div>
+<button id="record" title="试听和弦" aria-label="试听当前和弦"><b id="chord">C</b><span id="quality">大三和弦</span><span id="listen"></span></button>
+</div>
+<div id="tones"></div><p id="reason"></p>
+<div class="guitar"><div class="between"><h3>吉他指法</h3><button class="flat" id="strum"></button></div>
+<svg id="neck" viewBox="0 0 390 182" aria-label="吉他指板，最上方为一弦，点弦试听"></svg>
+<p id="neckHint"></p></div></section>
+</aside>
+</div>
+<footer><span id="save" title="练习进度只保存在当前浏览器"></span><button id="help">怎么玩？</button></footer>
+</main>
+<dialog id="mapDlg" aria-labelledby="mapTitle" class="panel">
+<div class="between"><div class="book"><i class="tile" data-icon="badge"></i><h2 id="mapTitle">我的徽章册</h2></div><button class="square close" aria-label="关闭">×</button></div>
+<p id="mapIntro"></p><div id="all"></div>
+</dialog>
+<dialog id="helpDlg" class="panel" aria-labelledby="helpTitle">
+<div class="between"><div class="book"><i class="tile" data-icon="note"></i><h2 id="helpTitle">冒险指南</h2></div><button class="square close" aria-label="关闭">×</button></div>
+<h3>怎么开始？</h3><p>先选初级、中级或高级，再选关卡。点「听讲解」跟着示范走。小圆点可以跳到指定片段，操作琴键或练习按钮会结束讲解。</p>
+<h3>怎么弹？</h3><p>点音符、琴键或指板上的弦都能发声。虚线圈内的音符可左右拖，也可选中后用键盘方向键移动。精灵会给你提示，点它试试。</p>
+<h3>怎么看指法？</h3><p>指板从上到下是一弦到六弦。数字 1、2、3、4 依次代表食指、中指、无名指和小指。○ 表示空弦，× 表示不弹。同一品多个 1 表示食指横按。琴键展示和弦音，吉他的排列和八度可能不同。</p>
+<h3>怎么拿徽章？</h3><p>完成任务便能收集徽章，点顶部的徽章册可以跳关。进度只保存在这个浏览器，清除网站数据会清空记录。</p>
+<button class="btn gold close">明白了</button></dialog>
+<script>const narration=[[["和声研究不同的音怎样一起响，和弦又怎样连接。先听根音 C。","0-0-497ef1.mp3",10.2715],["加上 G。两音相隔 7 个半音，叫纯五度。能听出大小调吗？","0-1-f7cd36.mp3",9.2995],["加上中间的 E。C、E、G 一起响，就是 C 大三和弦。","0-2-985e81.mp3",7.7875],["相邻琴键相差半音，黑键也算。把 E 往左挪一格，变成 E♭。","0-3-02258c.mp3",8.9035],["C → Cm。只有三音变了，根音到三音的距离从 4 个半音变成了 3 个。","0-4-2ff908.mp3",7.2835],["现在停在 Cm。把虚线圈里的 E♭ 向右拖半音，试着回到 C。","0-5-972edf.mp3",6.9235]],[["从 C 到下一个 C，沿白键往上走，就是 C 大调音阶。","1-0-76cc9d.mp3",6.9955],["从 C 开始，隔一个取一个，得到 C、E、G。","1-1-694eb5.mp3",7.8595],["换到第二级 D，隔一个取一个，得到 D、F、A。","1-2-e6f217.mp3",7.3195],["第七级 B、D、F 叠成减三和弦。相邻两音都差 3 个半音。","1-3-b92dc2.mp3",8.7955],["换成 G 大调，音名变了，七个和弦的大小关系不变。","1-4-919016.mp3",7.6435]],[["在 C 大调里，先听主和弦 C，记住这个落点。","2-0-f275ca.mp3",2.932],["从 C 走向下属和弦 F，两个和弦有一个共同音 C。","2-1-028795.mp3",5.98],["停在属七和弦 G7 上，听听 B 和 F 之间的张力。","2-2-957a22.mp3",5.764],["G7 → C。B 上行半音到 C，F 下行半音到 E。先听两个声部，再听完整和弦。","2-3-362b60.mp3",9.196],["G7 之后改接第六级 Am，形成阻碍进行。","2-4-a3b915.mp3",6.364]],[["先只听旋律。四个小节的第一个音依次是 E、C、D、E。","3-0-017ce5.mp3",3.748],["用 C、F、G、C 伴奏。每小节的首音都能在和弦中找到。","3-1-2b908b.mp3",6.556],["旋律一音不改，改用 Am、F、Dm、Am 伴奏。注意开头的 E。","3-2-c460ba.mp3",5.956],["同一个 E，在 C 里是三音，在 Am 里变成了五音。","3-3-f0db86.mp3",6.124],["换一个小节的和弦试试。可以大胆使用和弦外音，听它往哪儿走。","3-4-91de3f.mp3",5.98]],[["先记住大三和弦的声音。根音到三音相隔 4 个半音。","4-0-001464.mp3",4.6915],["小三和弦的三音比刚才低半音。根音和五音都没变。","4-1-0dd4cf.mp3",4.9795],["共 5 题。先听再选，答完可以对照琴键和吉他指板。","4-2-403366.mp3",7.4275]],[["最低音是 C，三音和五音在上面。这是 C 大三和弦的原位。","5-0-ce0ca2.mp3",8.356],["把低音 C 提高八度。E 变成最低音，写作 C/E，这叫第一转位。","5-1-429e80.mp3",6.148],["再把 E 提高八度。现在 G 在最低处，C/G 是第二转位。","5-2-ce71f2.mp3",5.956],["根音始终是 C。斜杠右边写的是最低音，听低音走过 C、E、G。","5-3-763331.mp3",7.732]],[["在 C、E、G 上面叠一个 B。它离根音 11 个半音，得到 Cmaj7。","6-0-1a4533.mp3",9.7],["让 B 降到 B♭。三音仍是 E，七音离根音 10 个半音，变成 C7。","6-1-cfdffc.mp3",7.732],["再把 E 降到 E♭。小三和弦加小七度，得到 Cm7。","6-2-5f29ed.mp3",6.748],["依次听大七、属七和小七。先找出七音变动的位置，再留意三音。","6-3-e33ab7.mp3",8.524]],[["在 C 大调里，先听 C → Dm7 → G7 → C。全部用的是调内音。","7-0-0c1f02.mp3",7.972],["只换一个音。Dm7 的 F 升半音到 F♯，就变成 D7。","7-1-c2dec3.mp3",7.54],["D7 是 G 的属七和弦。F♯ 上行到 G，C 下行到 B，两个声部各走半音。","7-2-2aa1d3.mp3",8.14],["D7 → G7 → C。D7 暂时把 G 当作目标，称为副属和弦，记作 V⁷/V。","7-3-161a6f.mp3",6.364]],[["先听大七和弦。三音是大三度，七音是大七度。","8-0-50e6e5.mp3",4.924],["属七和弦的七音低了半音。大三度和小七度是辨认它的线索。","8-1-907ad3.mp3",7.18],["小七和弦的三音也低了半音。它由小三和弦加小七度组成。","8-2-49e852.mp3",5.14],["6 道听音题，答对 4 题赢得徽章。先辨三音，再听七音。","8-3-3852c6.mp3",7.732]]];</script>
+<script src="adventure.js?v=4c888aa678"></script>
+</body></html>
