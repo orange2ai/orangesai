@@ -2,20 +2,20 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcf7df">
-<meta name="description" content="三张地图，九关和声课。和像素精灵一起拖音符、弹钢琴、看吉他指法、给旋律换伴奏，练习从三和弦到副属和弦。">
+<meta name="description" content="四张地图，十二关和声课。和像素精灵一起拖音符、弹钢琴、看吉他指法、给旋律换伴奏，练习从三和弦到爵士二五一。">
 <title>和声大冒险 · 橘子的音乐练习室</title>
 <link rel="canonical" href="https://orangesai.com/music/">
 <meta property="og:title" content="和声大冒险 · 和精灵一起学和声">
-<meta property="og:description" content="从和弦构造到副属和弦，听、弹、拖动音符，收集九枚和声徽章。">
+<meta property="og:description" content="从和弦构造到爵士常用和弦，听、弹、拖动音符，收集十二枚和声徽章。">
 <meta property="og:image" content="https://orangesai.com/music/poster.png">
 <meta property="og:url" content="https://orangesai.com/music/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=0c667d1983"></head>
+<link rel="stylesheet" href="style.css?v=040f0015b0"></head>
 <body data-world="0">
 <header><div class="shell">
 <div class="brand"><i class="tile" data-icon="orange"></i><h1>和声大冒险</h1></div>
 <nav id="worlds" aria-label="难度"></nav>
-<div class="tools"><button id="prizes" aria-label="徽章册与课程地图"><i class="tile" data-icon="badge"></i><span>徽章</span><b id="score">0 / 9</b></button>
+<div class="tools"><button id="prizes" aria-label="徽章册与课程地图"><i class="tile" data-icon="badge"></i><span>徽章</span><b id="score">0 / 12</b></button>
 <div class="audioBox"><button id="audio" class="square" title="声音设置" aria-label="声音设置" aria-expanded="false" aria-controls="audioPanel"></button>
 <div id="audioPanel" hidden class="panel">
 <div class="between"><strong>声音设置</strong><button id="mute" class="flat">静音</button></div>
@@ -43,9 +43,10 @@
 <section class="panel dialogue" id="dialogue">
 <div class="between"><div class="objective"><i data-icon="flag" class="tile" id="missionIcon"></i><h2 id="missionLabel">本关任务</h2></div><span id="partner"></span></div>
 <p id="caption" aria-live="polite"></p>
-<div class="between guide"><button class="btn gold" id="lessonPlay"></button><div id="steps" aria-label="选择讲解片段"></div><button id="next" class="flat"></button></div>
+<div class="between guide"><button class="btn gold" id="lessonPlay"></button><button class="flat" id="steps" aria-haspopup="dialog" aria-controls="cueDlg"></button><button id="next" class="flat"></button></div>
 <div id="err" role="alert"></div>
 </section>
+<section class="panel" id="warmCard" hidden></section>
 <section class="panel log">
 <div class="between chordHead">
 <div class="book"><i data-icon="book" class="tile"></i><h2 id="label">和弦图鉴</h2></div>
@@ -59,17 +60,28 @@
 </div>
 <footer><span id="save" title="练习进度只保存在当前浏览器"></span><button id="help">怎么玩？</button></footer>
 </main>
+<dialog id="shelfDlg" aria-labelledby="shelfTitle" class="panel">
+<div class="between"><div class="book"><i class="tile" data-icon="vinyl"></i><h2 id="shelfTitle">爵士常用和弦</h2></div><button class="square close" aria-label="关闭">×</button></div>
+<p>每组第一行是二五一，第二行是加练。点和弦试听，再看指法。</p>
+<div id="shelfBody"></div>
+</dialog>
+<dialog id="cueDlg" aria-labelledby="cueTitle" class="panel">
+<div class="between"><div class="book"><i class="tile" data-icon="note"></i><h2 id="cueTitle">选段</h2></div><button class="square close" aria-label="关闭">×</button></div>
+<p>点一个知识点，听这段讲解和示范。</p>
+<div id="cueList"></div>
+<button id="cueStart" class="btn gold">从头听主课</button>
+</dialog>
 <dialog id="mapDlg" aria-labelledby="mapTitle" class="panel">
 <div class="between"><div class="book"><i class="tile" data-icon="badge"></i><h2 id="mapTitle">我的徽章册</h2></div><button class="square close" aria-label="关闭">×</button></div>
 <p id="mapIntro"></p><div id="all"></div>
 </dialog>
 <dialog id="helpDlg" class="panel" aria-labelledby="helpTitle">
 <div class="between"><div class="book"><i class="tile" data-icon="note"></i><h2 id="helpTitle">冒险指南</h2></div><button class="square close" aria-label="关闭">×</button></div>
-<h3>怎么开始？</h3><p>先选初级、中级或高级，再选关卡。点「听讲解」跟着示范走。小圆点可以跳到指定片段，操作琴键或练习按钮会结束讲解。</p>
+<h3>怎么开始？</h3><p>先选初级、中级、高级或爵士，再选关卡。点「听讲解」跟着示范走，点「选段」单听一个知识点。点琴键或开始练习会结束讲解。</p><h3>中级跟不上？</h3><p>每一关都可以点「回到热身」。先听示范，再跟着弹，随时可以进入本关。热身不打分。爵士关可以切换常速和慢速，再按「听合奏」或对比按钮。<br>「爵士和弦表」中每组第一行是主课，第二行是加练。加练不影响徽章。</p>
 <h3>怎么弹？</h3><p>点音符、琴键或指板上的弦都能发声。虚线圈内的音符可左右拖，也可选中后用键盘方向键移动。精灵会给你提示，点它试试。</p>
-<h3>怎么看指法？</h3><p>指板从上到下是一弦到六弦。数字 1、2、3、4 依次代表食指、中指、无名指和小指。○ 表示空弦，× 表示不弹。同一品多个 1 表示食指横按。琴键展示和弦音，吉他的排列和八度可能不同。</p>
+<h3>怎么看指法？</h3><p>指板从上到下是一弦到六弦。数字 1、2、3、4 依次代表食指、中指、无名指和小指。○ 表示空弦，× 表示不弹。同一品多个 1 表示食指横按。琴键展示和弦音，吉他的排列和八度可能不同。爵士和弦常省略五音，具体弹法见图鉴。</p>
 <h3>怎么拿徽章？</h3><p>完成任务便能收集徽章，点顶部的徽章册可以跳关。进度只保存在这个浏览器，清除网站数据会清空记录。</p>
 <button class="btn gold close">明白了</button></dialog>
-<script>const narration=[[["和声研究不同的音怎样一起响，和弦又怎样连接。先听根音 C。","0-0-497ef1.mp3",10.2715],["加上 G。两音相隔 7 个半音，叫纯五度。能听出大小调吗？","0-1-f7cd36.mp3",9.2995],["加上中间的 E。C、E、G 一起响，就是 C 大三和弦。","0-2-985e81.mp3",7.7875],["相邻琴键相差半音，黑键也算。把 E 往左挪一格，变成 E♭。","0-3-02258c.mp3",8.9035],["C → Cm。只有三音变了，根音到三音的距离从 4 个半音变成了 3 个。","0-4-2ff908.mp3",7.2835],["现在停在 Cm。把虚线圈里的 E♭ 向右拖半音，试着回到 C。","0-5-972edf.mp3",6.9235]],[["从 C 到下一个 C，沿白键往上走，就是 C 大调音阶。","1-0-76cc9d.mp3",6.9955],["从 C 开始，隔一个取一个，得到 C、E、G。","1-1-694eb5.mp3",7.8595],["换到第二级 D，隔一个取一个，得到 D、F、A。","1-2-e6f217.mp3",7.3195],["第七级 B、D、F 叠成减三和弦。相邻两音都差 3 个半音。","1-3-b92dc2.mp3",8.7955],["换成 G 大调，音名变了，七个和弦的大小关系不变。","1-4-919016.mp3",7.6435]],[["在 C 大调里，先听主和弦 C，记住这个落点。","2-0-f275ca.mp3",2.932],["从 C 走向下属和弦 F，两个和弦有一个共同音 C。","2-1-028795.mp3",5.98],["停在属七和弦 G7 上，听听 B 和 F 之间的张力。","2-2-957a22.mp3",5.764],["G7 → C。B 上行半音到 C，F 下行半音到 E。先听两个声部，再听完整和弦。","2-3-362b60.mp3",9.196],["G7 之后改接第六级 Am，形成阻碍进行。","2-4-a3b915.mp3",6.364]],[["先只听旋律。四个小节的第一个音依次是 E、C、D、E。","3-0-017ce5.mp3",3.748],["用 C、F、G、C 伴奏。每小节的首音都能在和弦中找到。","3-1-2b908b.mp3",6.556],["旋律一音不改，改用 Am、F、Dm、Am 伴奏。注意开头的 E。","3-2-c460ba.mp3",5.956],["同一个 E，在 C 里是三音，在 Am 里变成了五音。","3-3-f0db86.mp3",6.124],["换一个小节的和弦试试。可以大胆使用和弦外音，听它往哪儿走。","3-4-91de3f.mp3",5.98]],[["先记住大三和弦的声音。根音到三音相隔 4 个半音。","4-0-001464.mp3",4.6915],["小三和弦的三音比刚才低半音。根音和五音都没变。","4-1-0dd4cf.mp3",4.9795],["共 5 题。先听再选，答完可以对照琴键和吉他指板。","4-2-403366.mp3",7.4275]],[["最低音是 C，三音和五音在上面。这是 C 大三和弦的原位。","5-0-ce0ca2.mp3",8.356],["把低音 C 提高八度。E 变成最低音，写作 C/E，这叫第一转位。","5-1-429e80.mp3",6.148],["再把 E 提高八度。现在 G 在最低处，C/G 是第二转位。","5-2-ce71f2.mp3",5.956],["根音始终是 C。斜杠右边写的是最低音，听低音走过 C、E、G。","5-3-763331.mp3",7.732]],[["在 C、E、G 上面叠一个 B。它离根音 11 个半音，得到 Cmaj7。","6-0-1a4533.mp3",9.7],["让 B 降到 B♭。三音仍是 E，七音离根音 10 个半音，变成 C7。","6-1-cfdffc.mp3",7.732],["再把 E 降到 E♭。小三和弦加小七度，得到 Cm7。","6-2-5f29ed.mp3",6.748],["依次听大七、属七和小七。先找出七音变动的位置，再留意三音。","6-3-e33ab7.mp3",8.524]],[["在 C 大调里，先听 C → Dm7 → G7 → C。全部用的是调内音。","7-0-0c1f02.mp3",7.972],["只换一个音。Dm7 的 F 升半音到 F♯，就变成 D7。","7-1-c2dec3.mp3",7.54],["D7 是 G 的属七和弦。F♯ 上行到 G，C 下行到 B，两个声部各走半音。","7-2-2aa1d3.mp3",8.14],["D7 → G7 → C。D7 暂时把 G 当作目标，称为副属和弦，记作 V⁷/V。","7-3-161a6f.mp3",6.364]],[["先听大七和弦。三音是大三度，七音是大七度。","8-0-50e6e5.mp3",4.924],["属七和弦的七音低了半音。大三度和小七度是辨认它的线索。","8-1-907ad3.mp3",7.18],["小七和弦的三音也低了半音。它由小三和弦加小七度组成。","8-2-49e852.mp3",5.14],["6 道听音题，答对 4 题赢得徽章。先辨三音，再听七音。","8-3-3852c6.mp3",7.732]]];</script>
-<script src="adventure.js?v=4c888aa678"></script>
+<script>const narration=[[["和声研究不同的音怎样一起响，和弦又怎样连接。先听根音 C。","0-0-497ef1.mp3",10.2715],["加上 G，和根音 C 相隔 7 个半音，叫纯五度。还听不出大三和小三。","0-1-f7cd36.mp3",9.2995],["加上中间的 E。C、E、G 一起响，就是 C 大三和弦。","0-2-985e81.mp3",7.7875],["相邻琴键相差半音，黑键也算。把 E 往左挪一格，变成 E♭。","0-3-02258c.mp3",8.9035],["C → Cm。只有三音变了，根音到三音的距离从 4 个半音变成了 3 个。","0-4-2ff908.mp3",7.2835],["两个半音是一个全音。C 的两个三度是 4 + 3 个半音，Cm 是 3 + 4。","0-11-dfcbf4.mp3",11.9995],["Csus2 挂二。把 E 换成 D，保留 C、G。再把 D 升一个全音回到 E。","0-6-02c15d.mp3",12.7915],["Csus4 挂四。把 E 换成 F。F 回到 E 只需下行半音。两种挂留都没有三音。","0-7-de9ad2.mp3",11.6035],["Cadd9 加九。先听 C、G、高音 D，再把 E 加回来。挂二换掉了三音，加九保留了三音。","0-8-37fb08.mp3",12.1795],["把 C 的五音 G 升半音到 G♯，得到 Caug 增三和弦。上下都是大三度。","0-9-0f33ba.mp3",10.8115],["C7 属七。C、E、G 加 B♭。听 E 上行到 F，B♭ 下行到 A，落到 F 和弦。","0-10-48d540.mp3",9.6955],["现在停在 Cm。把虚线圈里的 E♭ 向右拖半音，试着回到 C。","0-5-972edf.mp3",6.9235]],[["从 C 到下一个 C，沿白键往上走，就是 C 大调音阶。","1-0-f4e60e.mp3",8.6155],["从 C 开始，隔一个取一个，得到 C、E、G。","1-1-694eb5.mp3",7.8595],["换到第二级 D，隔一个取一个，得到 D、F、A。","1-2-e6f217.mp3",7.3195],["第七级 B、D、F 叠成减三和弦。相邻两音都差 3 个半音。","1-3-b92dc2.mp3",8.7955],["级数从 1 数到 7。大写 I、IV、V 是大三，小写 ii、iii、vi 是小三，vii° 是减三。","1-5-a2e67a.mp3",14.1955],["大调音阶的步距是全、全、半、全、全、全、半。从 G 出发，F 要升成 F♯。","1-6-d62a23.mp3",14.8075],["切换到 G 大调。七个和弦的性质和顺序不变，试着找到第七级。","1-4-919016.mp3",7.6435]],[["在 C 大调里，先听主和弦 C，记住这个落点。","2-0-f275ca.mp3",2.932],["从 C 走向下属和弦 F，两个和弦有一个共同音 C。","2-1-028795.mp3",5.98],["停在属七和弦 G7 上，听听 B 和 F 之间的张力。","2-2-957a22.mp3",5.764],["B 和 F 相距 6 个半音，也就是 3 个全音，叫三全音。两条旋律线各叫一个声部。","2-5-66d9ab.mp3",9.988],["G7 → C。B 上行半音到 C，F 下行半音到 E。先听两个声部，再听完整和弦。","2-3-362b60.mp3",9.196],["G7 之后改接第六级 Am，形成阻碍进行。","2-4-a3b915.mp3",6.364]],[["先只听旋律。四个小节的第一个音依次是 E、C、D、E。","3-0-017ce5.mp3",3.748],["用 C、F、G、C 伴奏。每小节的首音都能在和弦中找到。","3-1-2b908b.mp3",6.556],["旋律一音不改，改用 Am、F、Dm、Am 伴奏。注意开头的 E。","3-2-c460ba.mp3",5.956],["同一个 E，在 C 里是三音，在 Am 里变成了五音。","3-3-f0db86.mp3",6.124],["第 2 小节用 F 伴奏。旋律 C–E–F–E 中，E 是和弦外音。听 E 向上半音到 F。","3-5-8dc031.mp3",9.748],["换一个小节的和弦试试。可以大胆使用和弦外音，听它往哪儿走。","3-4-91de3f.mp3",5.98]],[["先记住大三和弦的声音。根音到三音相隔 4 个半音。","4-0-001464.mp3",4.6915],["小三和弦的三音比刚才低半音。根音和五音都没变。","4-1-0dd4cf.mp3",4.9795],["共 5 题。先听再选，答完可以对照琴键和吉他指板。","4-2-403366.mp3",7.4275]],[["最低音是 C，三音和五音在上面。这是 C 大三和弦的原位。","5-0-ce0ca2.mp3",8.356],["把低音 C 提高八度。E 变成最低音，写作 C/E，这叫第一转位。","5-1-429e80.mp3",6.148],["再把 E 提高八度。现在 G 在最低处，C/G 是第二转位。","5-2-ce71f2.mp3",5.956],["根音始终是 C。斜杠右边写的是最低音，听低音走过 C、E、G。","5-3-763331.mp3",7.732],["先读斜杠左边的和弦，再找右边的最低音。C/E 的根音仍是 C，低音变成 E。","5-4-40a4ef.mp3",9.964]],[["在 C、E、G 上面叠一个 B。它离根音 11 个半音，得到 Cmaj7。","6-0-1a4533.mp3",9.7],["让 B 降到 B♭。三音仍是 E，七音离根音 10 个半音，变成 C7。","6-1-cfdffc.mp3",7.732],["再把 E 降到 E♭。小三和弦加小七度，得到 Cm7。","6-2-5f29ed.mp3",6.748],["依次听大七、属七和小七。先找出七音变动的位置，再留意三音。","6-3-abffd2.mp3",6.364],["Cm7 的 G 降到 G♭ 就是半减七 Cm7♭5。再把 B♭ 降到 B𝄫，就是减七 C°7。","6-4-84468b.mp3",10.372],["Cm(maj7) 小大七。保留小三和弦的 E♭，把小七音 B♭ 升到大七音 B。","6-5-55690c.mp3",10.732]],[["在 C 大调里，先听 C → Dm7 → G7 → C。全部用的是调内音。","7-0-5c57dc.mp3",6.124],["只换一个音。Dm7 的 F 升半音到 F♯，就变成 D7。","7-1-c2dec3.mp3",7.54],["D7 是 G 的属七和弦。F♯ 上行到 G，C 下行到 B，两个声部各走半音。","7-2-2aa1d3.mp3",8.14],["D7 → G7 → C。D7 暂时把 G 当作目标，称为副属和弦，记作 V⁷/V。","7-3-161a6f.mp3",6.364],["V⁷/V 读作「五级的属七」。斜杠右边是临时目标级，不是 C/E 中的低音。","7-4-749c84.mp3",9.94]],[["先听大七和弦。三音是大三度，七音是大七度。","8-0-50e6e5.mp3",4.924],["属七和弦的七音低了半音。大三度和小七度是辨认它的线索。","8-1-907ad3.mp3",7.18],["小七和弦的三音也低了半音。它由小三和弦加小七度组成。","8-2-49e852.mp3",5.14],["6 道听音题，答对 4 题赢得徽章。先辨三音，再听七音。","8-3-3852c6.mp3",7.732]],[["从 C 大调的第 2、5、1 级出发。Dm7 → G7 → Cmaj7。先单听低音 D → G → C。","9-0-e0d570.mp3",13.732],["Dm7 是小七和弦，D、F、A、C。留意三音 F 和七音 C。","9-1-155bdb.mp3",8.366],["Dm7 → G7。F 留着，另一个音 C 降到 B。F 从 Dm7 的三音变成 G7 的七音。","9-2-27cfed.mp3",9.926],["G7 → Cmaj7。B 留着，F 下行到 E。听 B 怎样从 G7 的三音变成 Cmaj7 的大七音。","9-3-dd55f6.mp3",9.34],["把低音和伴奏合在一起。低音先落下，和弦稍晚进入。试着跟着低音数二、五、一。","9-4-cd940e.mp3",10.732],["C6 是 C、E、G 加 A。把纯五音留着，听大六度 A 给结尾带来的变化。","9-5-b633c9.mp3",8.332],["C6/9 同时有六音 A 和九音 D，不带七音。这里的斜杠连接两个数字，没指定低音。","9-6-68ac27.mp3",9.556],["G7sus4 把 G7 的三音 B 换成 C，保留七音 F。让 C 下行半音，回到 G7。","9-7-86eb19.mp3",11.956]],[["Dm7 → Dm9。保留 D、F、C，加入九音 E。这组四音弹法省去五音 A。","10-0-bd76c6.mp3",9.172],["G7 → G13。B 和 F 留着，加上十三音 E。十三音相当于高八度的六音。","10-1-480612.mp3",9.748],["Cmaj9 的 B 是大七音，D 是九音。和 Cadd9 对照，听有没有 B。","10-2-0a298b.mp3",11.234],["先听 Dm7、G7、Cmaj7，再听 Dm9、G13、Cmaj9。低音路线没变，上方多了一条 E–E–D。","10-3-d1e91e.mp3",9.724],["G9 是属九。G7 的小七音 F 留下，再加九音 A。对比 G13 的十三音 E。","10-4-84e6ec.mp3",9.148],["Dm11 的十一音 G 与四音同名。三音 F 仍在，和挂四的做法不同。这里省去五音和九音。","10-5-b0dcee.mp3",9.916],["Cmaj7♯11 在 Cmaj7 上增加 F♯。F♯ 比自然十一音 F 高半音。这组弹法省略 G。","10-6-93c3f0.mp3",10.924]],[["小调二五一。Dm7 的 A 降到 A♭，得到 Dm7♭5，也写 Dø7。半减七的七音仍是 C。","11-0-1c160e.mp3",8.524],["G7♭9 在 G7 上加降九音 A♭。它是上方 G 再高半音的音。这里省去五音 D。","11-1-dda789.mp3",9.532],["G7♭9 → Cm6。A♭ 下降到 G，B 上行到 C。Cm6 在 C、E♭、G 上添了大六度 A。","11-2-663d86.mp3",9.148],["同一条低音 D–G–C。先听 C 大调的二五一，再听 C 小调的二五一。对比 E 和 E♭。","11-3-2963f1.mp3",9.316],["G7♯9 的升九音 A♯ 与 B♭ 同键。原来的大三音 B 也在，留意这对音的摩擦。","11-4-92fda3.mp3",8.14],["把 G7 的五音 D 降为 D♭，得到 G7♭5。三音 B 和七音 F 不动。","11-5-dc9010.mp3",10.108],["把 G7 的五音 D 升为 D♯，得到 G7♯5。D♯ 再上行半音到 E，就进了 C 和弦。","11-6-d26624.mp3",10.924]],[["同一个音名 C，有高也有低。听两次，把比较低的那个点出来。","12-0-1abcba.mp3",7.54],["跟着亮起的三个音，从低到高弹一次。慢慢来，点圆球或琴键都可以。","12-1-ef530d.mp3",9.94],["把最下面的 C 搬高八度。还剩 E 和 G 在它下面，现在哪个音最低？","12-2-1c248a.mp3",7.324]],[["同一个开头，接两个不同的结尾。先听 A，再听 B。哪一次回到了开头记住的 C？","13-0-5e92b4.mp3",8.14]],[["旋律只弹一个 E。先后搭配 C 和 Am。选你更喜欢的搭配，两种都可以。","14-0-0c6f4c.mp3",9.172]]];</script>
+<script src="adventure.js?v=1bda47fe94"></script>
 </body></html>
