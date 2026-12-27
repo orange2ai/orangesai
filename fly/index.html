@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no"><title>南迦巴瓦 · 鹰之旅</title><link rel="canonical" href="https://orangesai.com/fly/">
+<link rel="icon" href="./assets/icon-258b7f9168.png"><link rel="apple-touch-icon" href="./assets/icon-258b7f9168.png">
+<link rel="preload" as="image" href="./assets/arrival-f028668222.jpg" fetchpriority="high">
+<meta name="description" content="化身雄鹰，飞越南迦巴瓦的雪脊与云海，沿雅鲁藏布江寻找格桑花。">
+<meta property="og:title" content="南迦巴瓦 · 鹰之旅">
+<meta property="og:description" content="一场可以自己掌舵的雪山飞行。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://orangesai.com/fly/">
+<meta property="og:image" content="https://orangesai.com/fly/assets/arrival-f028668222.jpg"><meta name="twitter:card" content="summary_large_image"><script defer src="./assets/flight-fc35ec0978.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#152d46;color:#fff;font-family:"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;touch-action:none;--edge:clamp(22px,3.2vw,60px);--gold:#ffdaa0}
+canvas{position:fixed;inset:0;display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+#hud{pointer-events:none;position:fixed;inset:0;background:linear-gradient(180deg,#081a364a,transparent 20%,transparent 74%,#06152c9e);text-shadow:0 1px 6px #0b17294d;transition:opacity .25s}
+#load{position:fixed;inset:0;z-index:40;display:flex;align-items:end;justify-content:center;padding:0 1.4rem 6.3vh;font-size:14px;letter-spacing:.22em;line-height:1.9;color:#fffdf1;text-align:center;text-shadow:0 2px 5px #05162ce8;background:linear-gradient(transparent 65%,#00122180),url("./assets/arrival-f028668222.jpg") center center/cover}
+#gallery #postcard{display:flex;align-items:center;justify-content:center;white-space:nowrap;height:28px;color:#fff2d4;font-family:inherit;font-size:12px;gap:6px;padding:3px 10px;width:auto;border-radius:8px;background:#ffdea011;border-color:#ffdea04a}
+#gallery #postcard:hover{background:#ffdea02b}
+#gallery #postcard svg{height:15px;width:15px;display:block}#postcard:after{display:none!important}
+#postcard small{font-family:sans-serif;font-size:10px;color:#ecd8ad}@media(pointer:coarse){#postcard small{display:none}}
+#gallery .sectionNote{gap:9px}
+@media(max-width:415px){#gallery .sectionNote>span{display:none}}
+@media(min-aspect-ratio:22/10){#load{background-position:center 11%}}
+#hud.off{opacity:0}#hud.off button{pointer-events:none}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{top:clamp(22px,4vh,44px)}footer{bottom:clamp(24px,4.6vh,58px)}
+#logo,#tools,#readings,#actions,.datum,#guide,#tour,.caption,.row,.keys{display:flex;align-items:center}
+#logo{gap:14px}#logo>svg{width:60px;height:45px;filter:drop-shadow(0 2px 5px #0a244555)}
+#logo strong{display:block;font:600 26px/1.15 'Songti SC','STSong','SimSun',serif;letter-spacing:.18em}
+#logo span{display:block;font:500 9px Arial;letter-spacing:.35em;margin-top:7px}
+button{cursor:pointer;pointer-events:auto;color:inherit;border-radius:100px;background:#12243e45;border:1px solid #fff5;padding:0;font:inherit;display:grid;place-items:center;width:42px;height:42px;backdrop-filter:blur(12px);transition:background .15s,border-color .15s;position:relative;-webkit-tap-highlight-color:transparent}
+button:hover,button:focus-visible{background:#56749791;border-color:#fff9}button:active{transform:scale(.94)}
+button svg,.caption svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#tools,#actions{gap:12px}
+button:after{content:attr(aria-label);display:none;position:absolute;top:120%;right:0;white-space:nowrap;font-size:12px;letter-spacing:.08em;padding:6px 11px;background:#132941b8;border-radius:6px}
+@media (hover:hover){#tools button:hover:after,#help:hover:after{display:block}}
+#help:after{top:auto;bottom:120%}
+#compass{position:absolute;top:clamp(20px,3.7vh,44px);left:50%;transform:translateX(-50%);text-align:center}
+#bearing{font:500 15px/19px "Avenir Next",Arial;letter-spacing:.09em}
+#bearing:after{content:"";display:block;margin:4px auto 0;width:8px;height:6px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+#strip{width:min(330px,30vw);height:36px;position:relative;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 20%,black 80%,transparent)}
+#strip span{font:500 11px/15px "Avenir Next",Arial;letter-spacing:.07em;position:absolute;top:5px;transform:translateX(-50%);opacity:.92}
+#strip span:before{content:"";display:block;width:1px;height:5px;background:#fff9;margin:0 auto 3px}#strip span.major:before{height:10px;background:white}
+#readings{gap:25px}.caption{gap:7px;font-size:12px;font-weight:500;letter-spacing:.15em;color:#ffffffe6;margin-bottom:6px}
+.caption svg{width:18px;height:18px;color:var(--gold);stroke-width:1.7}
+.datum{align-items:baseline;gap:7px;font:500 32px/1 'Avenir Next',Arial;font-variant-numeric:tabular-nums}
+.datum small{font:400 14px 'Avenir Next',Arial;opacity:.8}
+#readings i{height:42px;border-left:1px solid #fff5}
+#guide{gap:21px;position:absolute;bottom:calc(clamp(24px,4.6vh,58px) + 5px);left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.07em;white-space:nowrap;text-shadow:0 1px 4px #03132688}
+.keys{gap:5px}.keys label{margin-left:3px}kbd{display:inline-grid;place-items:center;height:25px;min-width:25px;padding:0 5px;font:500 12px/1 'Avenir Next',Arial;letter-spacing:.025em;border:1px solid #ffffff85;border-radius:6px;background:#152b464d}kbd.on{background:#ffe2b1;color:#2a3541}
+#tour{width:auto;height:44px;padding:0 19px;gap:10px;font-size:14px;letter-spacing:.09em;background:#11284252;border-color:#ffffff80}
+#tour svg{color:var(--gold)}#tour.active{background:#ffe2b1;color:#203449;border-color:#ffe2b1}#tour.active svg{color:inherit}#tour:hover{border-color:white}
+#toast,#paused{position:fixed;pointer-events:none;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.1em;white-space:nowrap}
+#toast{bottom:19%;background:#1028409c;backdrop-filter:blur(14px);padding:10px 20px;border-radius:30px;opacity:0;transition:opacity .3s}
+#paused{top:44%;font-size:18px;text-shadow:0 2px 9px #0e243b;background:#0c203d80;padding:15px 23px;border-radius:30px}
+[hidden]{display:none!important}
+dialog{padding:27px 30px;color:white;background:#102943e8;border-radius:22px;backdrop-filter:blur(28px);border:1px solid #fff3;width:min(448px,93vw);max-height:90dvh;box-shadow:0 24px 90px #0a1d395c;font-size:13px;line-height:1.75;touch-action:pan-y}
+dialog::backdrop{background:#06122c40}dialog h2{margin:0 0 16px;font:600 23px "Songti SC",serif;letter-spacing:.1em}dialog button{position:absolute;right:20px;top:22px;width:34px;height:34px}
+.row{justify-content:space-between;padding:5px 0}.row span:first-child{opacity:.93}.row kbd{margin-left:5px}
+dialog p{margin:12px 0}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}
+#places button{position:static;border-radius:9px;display:flex;gap:9px;padding:6px 9px;width:100%;height:auto;border-color:#fff3;background:#ffffff0d}
+#places button:hover{background:#ffffff23}#places kbd{color:var(--gold);border-color:#ffdaa055;background:transparent;min-width:21px;height:21px}
+details{border-top:1px solid #fff3;padding-top:13px;color:#dce6f2;font-size:12px;user-select:text}
+summary{cursor:pointer;color:var(--gold);font-size:13px}a{color:inherit}details small{display:block;font-size:10px;line-height:1.5;opacity:.75}
+.touch{display:none}
+@media(max-width:1050px){#guide{bottom:25px}footer{bottom:70px}#compass{top:25px}#strip{width:210px}#tools{gap:7px}#logo>svg{width:43px}#logo strong{font-size:21px}#logo span{font-size:8px;letter-spacing:.24em}}
+@media(max-width:780px),(pointer:coarse){
+#compass{top:87px}#strip{width:160px}
+#guide .keys{display:none}.touch{display:flex}#guide{bottom:19px;font-size:12px;opacity:.9}
+#logo{gap:8px}#logo>svg{width:37px}#logo strong{font-size:18px}#logo span{font-size:7px;letter-spacing:.17em;margin-top:4px}
+button,#tour{height:36px;width:36px}button svg{height:17px;width:17px}
+#tour{font-size:12px;padding:0 11px;gap:5px;width:auto}
+#readings{gap:12px}.datum{font-size:23px;gap:3px}.datum small{font-size:11px}.caption{font-size:10px;margin-bottom:3px;gap:4px}.caption svg{width:15px}
+#actions{gap:6px}footer{bottom:56px}#readings i{height:30px}body{--edge:16px}
+}
+@media(max-width:440px){#tools{gap:5px}#tools button{width:32px;height:32px}#readings{gap:9px}#readings i{display:none}#tour{padding:0 10px}#tour svg{display:none}}
+@media(max-height:570px){header{top:10px}footer{bottom:18px}#guide{display:none}#compass{top:12px}}
+
+#veil{position:fixed;inset:0;pointer-events:none;opacity:0;background:#122640}
+#guide{gap:16px}
+#meadow{font-size:14px;display:flex;gap:9px;letter-spacing:.055em;align-items:center;width:auto;height:44px;padding:0 16px}
+#meadow svg{color:#ffd4d8;stroke-width:1.4}
+#meadow:after,#tour:after{bottom:120%;top:auto}
+#guide .mouse{gap:4px}
+.mouse svg{width:17px;height:22px;fill:none;stroke:white;stroke-width:1.5}
+#view[aria-pressed=true]{background:#ffe4b8;color:#293e58;border-color:transparent}
+.locked #guide .turn,.locked #guide:not(.cruising) .lock,.lockout,#cruiseKeys,.cruising>.keys:not(#cruiseKeys){display:none}
+.locked #guide:not(.cruising) .lockout,#guide.cruising #cruiseKeys{display:flex}
+#guide.cruising #cruiseKeys{gap:12px}
+#manual{width:min(480px,93vw);background:#122b44ee;scrollbar-width:thin;overscroll-behavior:contain}
+#manual p{margin:9px 0 12px}
+#manual label{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+#manual output{min-width:50px;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+#manual input{width:145px;margin-left:auto;accent-color:var(--gold)}
+#manual select{border-radius:7px;border:1px solid #ffffff4d;background:#ffffff0e;color:inherit;margin-left:auto;padding:6px 9px;font-family:inherit}
+#manual option{color:#142945}
+#manual .row{padding:3px 0}
+#manual hr{border:none;border-top:1px solid #fff3;margin:14px auto}
+#places button:nth-child(n+5){color:#ffe2e5;border-color:#ffcdd55e}
+#places button:nth-child(n+5) kbd{color:#ffe2e5;border-color:#ffcdd53d}
+#flightTouch{display:none}#touchInfo{display:none}
+#travel{display:none}
+@media(hover:hover){#meadow:hover:after,#tour:hover:after{display:block}}
+@media(max-width:1310px){#guide{gap:10px;font-size:12px;transform:translateX(-58%)}#actions{gap:7px}#meadow,#tour{padding:0 12px;font-size:13px}#readings{gap:14px}}
+@media(max-width:1150px){footer{bottom:72px}#guide{transform:translateX(-50%);bottom:23px;gap:20px}}
+@media(min-width:781px) and (max-height:570px){footer{bottom:18px}}
+@media (pointer:coarse),(max-width:780px){
+ #guide,#guide.cruising,#guide.cruising #cruiseKeys,#deskInfo{display:none}
+ #touchInfo{display:block}
+ #flightTouch{display:flex;position:absolute;bottom:122px;left:5vw;right:5vw;align-items:center;justify-content:space-between}
+ #stick{display:grid;place-items:center;pointer-events:auto;border-radius:50%;width:104px;height:104px;background:#17293d40;border:1.1px solid #fff6}
+ #nub{background:#fcfdffbb;box-shadow:0 2px 9px #1d29434d;width:38px;height:38px;border-radius:50%}
+ #flightTouch>div:last-child{display:grid;grid-template-columns:42px 42px;gap:9px}
+ #flightTouch button{width:42px;height:42px;background:#17293d52}
+ #flightTouch #go{grid-row:1/3;align-self:center}
+ #hud.off #stick{pointer-events:none}
+ #meadow,#tour{height:38px;font-size:12px;gap:5px;padding:0 10px}footer{bottom:30px}
+ #readings{gap:10px}#actions{gap:6px}
+}
+@media(max-width:550px){
+ #readings{justify-content:center;gap:19px}#readings>div{display:flex;align-items:center;gap:6px}
+ #readings .caption{margin:0}#readings .datum{font-size:19px}
+ #readings i{display:none}
+ footer{display:flex;flex-direction:column;gap:12px;bottom:max(env(safe-area-inset-bottom),17px)}
+ #actions{gap:12px}#meadow,#tour{padding:0 16px}
+ 
+ #flightTouch{bottom:124px}
+ #manual{padding:22px 20px}#manual input{width:112px}
+}
+@media(max-height:560px) and (pointer:coarse){#flightTouch{bottom:76px}#stick{width:84px;height:84px}#compass{top:14px}footer{bottom:16px}}
+@media(max-width:550px) and (max-height:560px){#flightTouch{bottom:106px}#compass{display:none}}
+#tourHint{display:flex;justify-content:space-between;color:#c7d7ea;font-size:12px}#routeTime{color:var(--gold)}
+#manual output{font-variant-numeric:tabular-nums}
+#logo{pointer-events:none}
+#load:not([hidden])~header,#load:not([hidden])~footer,#load:not([hidden])~#guide,#load:not([hidden])~#compass,#load:not([hidden])~#flightTouch{display:none}
+@media(max-width:1210px) and (min-width:1151px){#guide{gap:7px;font-size:11px;letter-spacing:0}}
+#time{display:flex;align-items:center;gap:8px;width:auto;min-width:92px;padding:0 14px;font-variant-numeric:tabular-nums;justify-content:center;background:#132e4961}
+#time svg{color:var(--gold);width:18px;height:18px}#solarHour{font:500 14px "Avenir Next",Arial;letter-spacing:.055em}
+#time.held{border-color:#ffe4b7b8}
+#time.held #solarHour:after{content:" Ⅱ";font-size:10px;color:var(--gold)}
+#sound[aria-expanded=true],#time[aria-expanded=true],#cameras[aria-expanded=true]{background:#193452cf;border-color:var(--gold)}
+#tools button[aria-expanded=true]:after,#cameras[aria-expanded=true]:after{display:none}
+#cameras{font-size:14px;display:flex;gap:9px;letter-spacing:.055em;align-items:center;width:auto;height:44px;padding:0 16px}
+#cameras svg{color:var(--gold);stroke-width:1.53}
+#cameras:after{top:auto;bottom:117%}
+#cameras .arrow{width:6px;height:6px;transform:rotate(45deg);border:solid #fff;border-width:1px 0 0 1px;margin:3px 0 0 3px}
+#cameras[aria-expanded=true] .arrow{transform:rotate(-135deg);margin-top:-3px}
+#actions{position:relative}
+#shotList button{border-radius:11px;display:flex;align-items:flex-end;justify-content:center;width:94px;height:56px;background-color:#12283b8a;background-size:cover;background-position:center;overflow:hidden;border:1px solid #ffffff63;transition:transform .18s,border-color .2s,box-shadow .2s;box-shadow:0 3px 14px #12233821;text-shadow:0 1px 5px #0d162dcf}
+#shotList button:before{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#061d34de,transparent 84%)}
+#shotList button span{position:relative;color:white;font-size:12px;letter-spacing:.07em;padding-bottom:5px}
+#shotList button:hover,#shotList button:focus-visible{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 2px 12px #05162c30}
+.layer{pointer-events:auto;position:absolute;border:1px solid #e6f0ff4a;box-shadow:0 10px 45px #08162240;border-radius:18px;background:linear-gradient(112deg,#18324bea,#13253ce8);backdrop-filter:blur(18px);padding:18px 19px;text-shadow:none;font-size:13px;color:#f5f8ff;letter-spacing:.04em;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;z-index:5}
+.layer h3{font:600 17px "Songti SC",serif;letter-spacing:.115em;margin:0 0 15px;display:flex;justify-content:space-between;align-items:center}
+.layer h3 button{width:25px;height:25px;background:none;border:none}
+.layer h3 button:hover{background:#ffffff26}.layer h3 button svg{width:19px;height:19px}
+.layer input{accent-color:var(--gold);margin:0;cursor:pointer}
+.layer label{display:flex;align-items:center;gap:8px}
+.layer output{color:var(--gold);font-variant-numeric:tabular-nums}
+#gallery{right:0;bottom:59px;width:min(414px,92vw);max-height:calc(100dvh - 159px)}
+#shotList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#shotList button{width:100%;height:auto;aspect-ratio:1.47}
+#shotList button small{position:absolute;top:6px;left:6px;font-size:10px;background:#0d23388a;width:16px;line-height:16px;border-radius:5px}
+#shotList button span{padding-bottom:7px}
+#gallery .sectionNote{font-size:12px;color:#b5c6db;display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+#gallery .sectionNote label{color:#fdfdfd}
+#hud:has(.layer:not([hidden])) #flightTouch{visibility:hidden}
+.topPanel{right:var(--edge);top:calc(clamp(22px,4vh,44px) + 58px);width:min(342px,92vw);max-height:calc(100dvh - 112px)}
+#sunPanel h3 span,#audioPanel h3 span{font:500 12px "PingFang SC",sans-serif;letter-spacing:.08em;color:#ffdb9d;margin-left:auto;margin-right:14px}
+#sunPanel #dial{width:100%;display:block;margin:17px 0 9px}
+#sunPanel .keyframes{display:flex;gap:6px;margin-bottom:15px}
+.layer .keyframes button{flex:1;width:auto;height:29px;font-size:12px;border-radius:8px;background:#ffffff0c;border-color:#ffffff30}
+.layer .keyframes button:hover{background:#ffffff22}
+#sunPanel .roll{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+#sunPanel .roll select{background:transparent;color:#fff;border-radius:8px;border:1px solid #ffffff47;padding:5px;font-family:inherit}
+#sunPanel option{color:#1b3954}
+#sunPanel .choices,#audioPanel .choices{display:flex;gap:6px;margin:14px 0 0}
+.choices button[aria-pressed=true]{background:#ffe4a820;border-color:#ffdd9e8f;color:#ffdea4}
+.choices button[aria-pressed=true]:hover{background:#ffe5b62d}
+#audioPanel .soundrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+#audioPanel label{flex:1;gap:9px;font-size:13px}
+#audioPanel output{width:38px;text-align:right}
+#audioPanel input[type=range]{width:134px}
+#guide{gap:13px;transform:translateX(-53%)}
+#guide .keys{gap:5px}#guide .keys label{margin-left:2px}
+#guide .mouse{gap:5px}
+#guide .mouse label{color:#fff}
+#guide .schemeOld{display:none}#guide:not(.cruising).old .schemeOld{display:flex}
+#guide.old .schemeNew{display:none}
+#guide .keys#cruiseKeys{gap:8px}
+#manual h2{font-size:21px}#manual{line-height:1.65}
+#places{grid-template-columns:repeat(3,1fr);gap:6px}#places button{font-size:12px;gap:5px;white-space:nowrap}
+#flightInfo{color:#ffdda8}
+body.immersive,body.immersive *{cursor:none!important}
+body.immersive #hud,body.immersive #toast,body.immersive #paused,body.immersive #manual{display:none!important}
+@media(max-width:1390px){#guide{gap:10px;font-size:12px;transform:translateX(-57%)}#actions{gap:8px}#cameras{font-size:13px;padding:0 12px}}
+@media(max-width:1260px) and (min-width:781px) and (min-height:571px){
+ #guide{bottom:21px;left:50%;transform:translateX(-50%);gap:15px}footer{bottom:69px}#gallery{max-height:calc(100dvh - 212px)}
+}
+@media(max-width:780px),(pointer:coarse){
+ #guide,#guide.old,#guide.cruising,#guide.cruising #cruiseKeys{display:none}
+ #cameras{height:38px;padding:0 12px;font-size:12px;gap:6px}
+ #time{min-width:auto;height:36px;gap:6px;padding:0 11px}#solarHour{font-size:12px}
+ #gallery{right:0;bottom:52px;max-height:calc(100dvh - 117px)}
+ #shotList button span{font-size:11px;letter-spacing:.02em}
+ #manual{padding:21px 18px}
+ #places button{font-size:11px;padding:8px 2px;justify-content:center}
+ #places kbd{display:none}
+}
+@media(max-width:550px){
+ #gallery{right:50%;transform:translateX(50%)}
+ #time{width:36px;padding:0}#solarHour{display:none}
+ .topPanel{right:4vw}
+ #logo>svg{width:31px}#logo strong{font-size:17px;letter-spacing:.12em}
+ #logo span{letter-spacing:.1em}
+ #tools{gap:5px}
+ #tools button{width:32px;height:32px}
+}
+@media(max-width:360px){
+ #tools button{width:29px;height:29px}#logo>svg{display:none}
+ #gallery{padding:14px 12px}#shotList{gap:5px}
+ .layer{padding:16px 12px}
+}
+@media(max-height:570px){
+ .topPanel{top:59px;max-height:calc(100dvh - 68px)}
+ #gallery{max-height:calc(100dvh - 90px)}
+ #gallery h3{margin-bottom:8px}
+ #shotList button{aspect-ratio:2.16}
+}
+@media(min-width:781px) and (max-width:892px){#strip{width:140px}#time{padding:0 9px;min-width:76px}#tools{gap:6px}#logo>svg{width:35px}}
+@media (min-width:781px) and (max-width:814px){#strip{width:111px}}
+@media (max-width:810px) and (pointer:coarse){#guide{display:none}}
+kbd.latched, #halt[aria-pressed="true"]{color:#102d47;background:#ffe5b9;border-color:#fff1d9}
+#readings.resting #speedLabel,#readings.resting #speed{color:#ffe4af}
+#flightTouch #go{grid-column:1;grid-row:1}
+#flightTouch #halt{grid-column:1;grid-row:2}
+#flightTouch #rise{grid-column:2;grid-row:1}
+#flightTouch #fall{grid-column:2;grid-row:2}
+#flightTouch #halt[hidden]{display:none}
+#flightTouch #halt[hidden]+#go{grid-row:1/3}
+@media(max-width:780px),(pointer:coarse){#toast{top:clamp(96px,20dvh,157px);bottom:auto;font-size:12px;max-width:93vw;white-space:normal;text-align:center}}
+#gallery #blossom{
+ display:flex;width:100%;height:clamp(62px,8.6vh,84px);border-radius:12px;align-items:center;justify-content:flex-start;gap:0;padding:0 16px;
+ background-image:linear-gradient(90deg,rgba(9,27,44,.97) 0%,rgba(20,37,51,.886) 27%,rgba(27,41,53,.06) 65%,rgba(28,42,53,.09)),url("./assets/flower-8015cd6d5b.jpg");
+ background-size:cover,78% auto;background-repeat:no-repeat;background-position:center,right 48%;margin:0 0 9px;border:1px solid #e9cb9a78;overflow:hidden
+}
+#blossom>span{display:flex;flex-direction:column;text-align:left;gap:5px}
+#blossom b{color:#fff5e6;letter-spacing:.115em;font:600 17.5px "Songti SC",serif;white-space:nowrap}
+#blossom em{font:400 11.5px "PingFang SC",sans-serif;color:#ead8bf;letter-spacing:.105em}
+#blossom kbd{margin-left:auto;color:#fff9eb;background:#162e4287}
+#gallery #blossom:hover,#gallery #blossom:focus-visible{border-color:#ffe0a5;transform:translateY(-1px)}
+#blossom:after{display:none!important}
+@media(pointer:coarse){#blossom kbd{display:none}}
+@media(max-width:780px),(pointer:coarse){#toast{width:max-content;max-width:93vw;text-wrap:balance}}
+body.botany #hud,body.botany #toast,body.botany #paused,#lensPanel[hidden],#lensPanel.bare #lensStage{display:none!important}
+#lensPanel,#lensDrag,#lensStage{position:fixed;inset:0;outline:0}
+#lensPanel{z-index:31;color:#fffdf5;user-select:none;-webkit-user-select:none;touch-action:none}
+#lensDrag{touch-action:none;cursor:grab}
+#lensDrag:active{cursor:grabbing}
+#lensPanel.bare #lensDrag:not(:active){cursor:none}
+#lensStage{pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#0c213a63,transparent 20%,transparent 79%,#0d1a265a);padding:clamp(16px,3.8vh,45px) clamp(14px,3.3vw,66px) max(20px,3.9vh,env(safe-area-inset-bottom))}
+#lensHead{display:flex;justify-content:space-between;align-items:center;gap:11px}
+#lensTools,#lensCommands{display:flex;align-items:center;gap:8px}
+#lensHead button,#lensCommands{
+ background:#0b233b85;box-shadow:0 3px 20px #081b321c;border:1px solid #fff5dc59;backdrop-filter:blur(17px);border-radius:40px}
+#lensPanel button{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0 15px;height:41px;gap:7px;border-radius:44px;min-width:0;width:auto;white-space:nowrap;font-size:14px;letter-spacing:.03em;outline-offset:2px;color:#fff9ed;cursor:pointer}
+#lensHead #lensBack{padding-left:11px}
+#lensPanel button:hover{background:#1b364bab}
+#lensPanel button:after{display:none!important}
+#lensPanel button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lensTools button,#lensCommands #lensReset{width:41px;padding:0}
+#lensPanel kbd{font-size:10px;opacity:.87;padding:4px;min-width:0}
+.lensType{position:absolute;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 1px 10px #01172d9e}
+.lensType b{font:600 clamp(22px,1.85vw,36px) "Songti SC",serif;letter-spacing:.21em;display:block;padding-left:.21em}
+.lensType span{font-size:12px;opacity:.87;display:block;margin-top:4px;letter-spacing:.12em}
+#lensFoot{align-self:center;text-align:center}
+#lensCommands{padding:5px;gap:2px;justify-content:center;pointer-events:auto}
+#lensCommands button{font-size:14px;border:0;box-shadow:none;background:transparent;min-width:0;height:37px;padding-inline:15px}
+#lensCommands button[aria-pressed=true],#lensTools button[aria-pressed=true]{background:#ffebc6;color:#17324a;font-weight:600}
+#lensCommands button:hover{color:#ffe2ad;background:#ffffff23}
+#lensCommands button[aria-pressed=true]:hover{color:#17324a;background:#ffe8c3}
+#lensCommands i{height:19px;width:1px;margin:0 6px;background:#ffffff52}
+#lensFoot small{display:block;margin:12px 0 0;color:#fffffacf;font-size:12px;letter-spacing:.06em;text-shadow:0 1px 5px #051323a6}
+.tapHint{display:none}
+@media(pointer:coarse){.wheelHint,#lensPanel kbd{display:none}.tapHint{display:inline}}
+@media(max-width:600px){.lensType span,#lensPanel kbd{display:none}.lensType b{letter-spacing:.125em}#lensPanel button,#lensTools button,#lensCommands #lensReset{height:36px;font-size:12px;padding-inline:10px;gap:3px}#lensTools button{width:36px}#lensFoot small{font-size:11px}#lensStage{padding-top:max(16px,env(safe-area-inset-top))}}
+@media(max-height:560px){#lensFoot small,.lensType span{display:none}#lensStage{padding:13px 18px}#gallery #blossom{height:53px}}
+#lensCommands #lensLaunch{font-weight:500;color:#ffedc9;border:1px solid #f6d6a263;margin-left:5px;padding:0 12px;background:#e8c69b20}
+#lensCommands #lensLaunch:hover{background:#ffe9c7;color:#113452}
+@media(max-width:600px){
+ #lensPanel #lensCommands{gap:0}
+ #lensPanel #lensCommands button{padding-inline:9px;min-width:39px}
+ #lensCommands i{margin:0 3px}
+ #lensPanel #lensCommands #lensReset{width:34px;min-width:34px;padding:0}
+ #lensPanel #lensCommands #rayShot{font-size:0;gap:0;padding:0 7px;min-width:32px}
+ #lensPanel #lensCommands #lensLaunch{margin-left:2px;padding:0 10px}
+}
+@media(max-width:374px){#lensPanel #lensCommands #lensReset,#lensPanel #lensCommands i{display:none}#lensPanel #lensCommands button{padding-inline:7px}}
+@media(max-width:326px){#lensPanel #lensCommands button{min-width:34px;padding-inline:6px}}
+#load:before,#load:after{position:absolute;left:0;right:0;text-align:center;line-height:1;white-space:nowrap;color:#fffaf0;text-shadow:0 .035em .12em #091d3850,0 .045em .25em #091d3897}
+#load:before{content:"南迦巴瓦";top:16%;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:min(9.55vw,8.2vh);font-weight:500;letter-spacing:.416em;padding-left:.416em}
+#load:after{content:"NAMCHA BARWA";top:calc(16% + min(12.4vw,10.53vh));font-family:"Avenir Next",Arial,sans-serif;font-size:clamp(9px,1.76vh,2.24vw);font-weight:500;letter-spacing:.435em;padding-left:.435em}
+#load{flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;pointer-events:auto}
+#load progress{width:min(190px,48vw);height:3px;background:#ffffff50;border:0;border-radius:3px;appearance:none;overflow:hidden}#load progress::-webkit-progress-bar{background:transparent}#load progress::-webkit-progress-value{background:#ffdda0}#load progress::-moz-progress-bar{background:#ffdda0}#load button{width:auto;padding:0 20px}
+</style>
+<canvas aria-label="南迦巴瓦三维飞行场景"></canvas>
+<div id="hud">
+<div id="load" role="status"><span id="step">正在飞抵南迦巴瓦</span><progress aria-label="加载进度" value="0" max="1"></progress></div>
+<header>
+<div id="logo"><svg viewBox="0 0 70 48" fill="none" stroke="white" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="48" cy="12" r="6.3" fill="#ffda9e" stroke="none"/>
+<path d="M2 39 20 18 25 23 36 5 48 25 52 20 68 39M12 39l9-14-2 9L36 5 31 23 37 19 42 31 48 25 60 39M21 39l10-11 3 3 4-5 8 13M50 31l5 8"/>
+</svg><div><strong>南迦巴瓦</strong><span>NAMCHA BARWA</span></div></div>
+<div id="tools"><button id="time" aria-controls="sunPanel" aria-expanded="false"></button><button id="view"></button><button id="sound" aria-controls="audioPanel" aria-expanded="false"></button><button id="immersive"></button><button id="full"></button></div>
+</header>
+<section class="layer topPanel" id="sunPanel" hidden aria-label="昼夜变化">
+ <h3>山间时光<span id="timeText"></span><button class="fold" aria-label="关闭"></button></h3>
+ <input aria-label="模拟时刻" id="dial" type="range" min="0" max="1439" step="1" value="912">
+ <div class="keyframes"><button data-hour="5.92">晨曦</button><button data-hour="13">白昼</button><button data-hour="18.18">金山</button><button data-hour="18.45">日落</button><button data-hour="21.6">星夜</button></div>
+ <div class="roll"><label><input type="checkbox" id="timeRun" checked>自动昼夜</label><select aria-label="昼夜速度" id="dayRate"><option value=".2">慢速 · 5 分钟</option><option value=".5">舒缓 · 2 分钟</option><option value="1" selected>标准 · 1 分钟</option><option value="2">延时 · 30 秒</option></select></div>
+ <div class="keyframes choices" role="group" aria-label="云量">
+  <button data-weather="0" aria-pressed="true">自然云雾</button><button data-weather="1" aria-pressed="false">云开见峰</button><button data-weather="2" aria-pressed="false">云海漫卷</button>
+ </div>
+</section>
+<section class="layer topPanel" id="audioPanel" hidden aria-label="声音">
+ <h3>山谷回声<span>原声配乐</span><button class="fold" aria-label="关闭"></button></h3>
+ <div class="keyframes choices" role="group" aria-label="曲目"><button data-record="0" aria-pressed="true">隔江相望</button><button data-record="1" aria-pressed="false">云上之境</button></div>
+ <div class="soundrow"><label><input id="musicOn" type="checkbox" checked>配乐</label><input type="range" id="musicVol" aria-label="配乐音量" min="0" max="100" value="64"><output id="musicVal">64%</output></div>
+ <div class="soundrow"><label><input id="windOn" type="checkbox">风声</label><input type="range" id="windVol" aria-label="风声音量" min="0" max="100" value="0"><output id="windVal">0%</output></div>
+</section>
+
+<div id="compass"><div id="bearing"></div><div id="strip"></div></div>
+<footer>
+<div id="readings">
+<div><div class="caption"><svg viewBox="0 0 24 24"><path d="M2 19 10 5l4 7 2-3 6 10ZM7 11l3 2 2-2"/></svg>海拔</div><div class="datum"><span id="alt"></span><small>m</small></div></div>
+<i></i>
+<div><div class="caption"><svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M4 12h15a2.5 2.5 0 1 0-2.5-2.5M2 16h11a2.5 2.5 0 1 1-2.5 2.5"/></svg><span id="speedLabel">空速</span></div><div class="datum"><span id="speed"></span><small>km/h</small></div></div>
+</div>
+<div id="actions">
+
+<button id="cameras" aria-controls="gallery" aria-expanded="false"></button>
+<button id="tour"></button><button id="help" aria-label="飞行指南  /  ?"></button>
+<section id="gallery" class="layer" aria-label="精彩机位" hidden>
+ <h3>精彩机位<button class="fold" aria-label="关闭"></button></h3>
+ <button type="button" id="blossom" aria-label="格桑花微距  /  L"><span><b>格桑花微距</b><em>从江岸飞入花丛</em></span><kbd>L</kbd></button>
+ <div id="shotList"></div>
+ <div class="sectionNote"><label><input type="checkbox" id="stay">抵达后悬停</label><span>数字键 1 – 9</span><button id="postcard" aria-label="保存无界面的当前画面  /  K">留影</button></div>
+</section>
+</div>
+</footer>
+<div id="guide">
+<div class="keys schemeNew"><kbd id="KeyW">W</kbd><label id="walkTag">加速</label><kbd id="KeyS">S</kbd><label id="holdTag">悬停</label></div>
+<div class="keys schemeOld"><kbd>W</kbd><kbd>S</kbd><label id="styleKey">前后</label></div>
+<div class="keys"><kbd id="KeyA">A</kbd><kbd id="KeyD">D</kbd><label>横移</label></div>
+<div class="keys"><kbd id="Space">空格</kbd><kbd id="ControlLeft">Ctrl</kbd><label id="riseHelp">升降</label></div>
+<div class="keys mouse lock"><svg viewBox="0 0 18 24"><rect x="2" y="1" width="14" height="22" rx="7"/><path d="M9 6v4"/></svg><label>点击转向</label></div>
+<div class="keys lockout"><kbd>Esc</kbd><label>释放</label></div>
+<div class="keys"><kbd>I</kbd><label>沉浸</label></div>
+<div class="keys" id="cruiseKeys">鼠标环顾 <kbd>X</kbd> 回正 <kbd>W</kbd> <span id="autoWTag">加速</span> <kbd id="autoS">S</kbd><span id="autoHoldTag">悬停</span> <kbd>右键</kbd> 接管 <kbd>I</kbd> 沉浸</div></div>
+<div id="flightTouch"><div id="stick" aria-label="移动摇杆"><div id="nub"></div></div>
+<div><button id="halt" aria-label="悬停"></button><button id="go" aria-label="加速"><svg viewBox="0 0 24 24"><path d="m4 7 6 5-6 5m9-10 6 5-6 5"/></svg></button><button id="rise" aria-label="上升"><svg viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 6v13"/></svg></button><button id="fall" aria-label="下降"><svg viewBox="0 0 24 24"><path d="m6 13 6 6 6-6M12 6V5m0 0v13"/></svg></button></div></div>
+</div>
+<section id="lensPanel" hidden tabindex="-1" aria-label="格桑花微距">
+ <div id="lensDrag" aria-label="拖动环顾，滚动缩放，轻点切换焦点"></div>
+ <div id="lensStage">
+  <div id="lensHead">
+   <button id="lensBack" aria-label="返回原位"><svg viewBox="0 0 24 24"><path d="M14.5 5 7 12l7.5 7"/></svg>返回原位 <kbd>Esc</kbd></button>
+   <div class="lensType"><b>格桑花</b><span id="lensSky">雅江河畔</span></div>
+   <div id="lensTools"><button aria-label="定格这一刻" title="定格 · P" id="lensPause"></button><button id="lensQuiet" aria-label="沉浸" title="沉浸 · I"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
+  </div>
+  <div id="lensFoot"><div id="lensCommands">
+   <button id="atRay" aria-pressed="true">花心</button>
+   <button id="atTip" aria-pressed="false">花苞</button>
+   <button id="atBed" aria-pressed="false">花间</button>
+   <button id="atBank" aria-pressed="false">江岸</button>
+   <i></i>
+   <button id="lensReset" title="还原 · X" aria-label="还原机位"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.3 6M4 4v6h6"/></svg></button>
+   <button id="rayShot" title="保存照片 · K"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8Q2 6 3 6"/><circle cx="12" cy="13" r="4"/></svg>留影</button>
+   <button id="lensLaunch" title="就地起飞 · S">就地起飞 <kbd>S</kbd></button>
+  </div>
+  <small><span class="wheelHint">拖动环顾　·　滚轮拉近拉远　·　W 在花旁悬停</span><span class="tapHint">滑动环顾　·　双指缩放　·　轻点切换焦点</span></small>
+  </div>
+ </div>
+</section>
+<div id="toast" role="status"></div><div id="paused" hidden>已暂停 · 点击继续</div>
+<dialog id="manual"><button id="close" aria-label="关闭"></button><h2>飞行指南</h2>
+<div id="places"></div>
+<label>飞行方式<select id="style"><option value="soar" selected>持续飞行 · 300 km/h</option><option value="free">自由移动 · 可悬停</option><option value="glide">滑翔 · W / S 升降</option></select></label>
+<label>镜头灵敏度<input type="range" id="sensitivity" min=".3" max="2" step=".05" value="1"><output id="sensitivityVal">100%</output></label>
+<label>跟鹰距离<input type="range" id="rangeBird" min="1" max="3.4" step=".04" value="1.88"><output id="rangeVal">1.88 ×</output></label>
+<label>雪面高光<input type="range" id="snowLight" min="65" max="110" step="5" value="100"><output id="snowVal">100%</output></label>
+<label>巡航速度<input type="range" id="tourRate" min=".66" max="2.64" step=".066" value="1.32"><output id="tourRateVal"></output></label><div id="tourHint">雪峰 · 云海 · 雅鲁藏布江 · 花海<span id="routeTime"></span></div>
+<hr>
+<div id="deskInfo">
+<p id="flightInfo"></p>
+<p>单击画面后用鼠标转向，Esc 释放，也可直接拖动。按住右键沿视线飞行，滚轮缩放，X 回正。巡航时按 S 原地悬停，再按 S 沿原路继续。按右键或横移、升降键可接管。</p>
+<div class="row"><span id="frontKeys">前进 / 后退</span><span><kbd>W</kbd><kbd>S</kbd></span></div>
+<div class="row"><span>向左 / 向右平移</span><span><kbd>A</kbd><kbd>D</kbd></span></div>
+<div class="row"><span id="upKeys">上升 / 下降</span><span><kbd>Space</kbd><kbd>Ctrl</kbd></span></div>
+<div class="row"><span>极速 / 切换飞行方式</span><span><kbd>Shift</kbd><kbd>G</kbd></span></div>
+<div class="row"><span>高速巡航 / 回到起点</span><span><kbd>C</kbd><kbd>R</kbd></span></div>
+<div class="row"><span>隐藏雄鹰 / 沉浸模式</span><span><kbd>V</kbd><kbd>I</kbd></span></div>
+<p>在格桑花旁，滑动滚轮远眺江岸或靠近花瓣。按 W 退出微距并悬停，按 S 从花间起飞。</p>
+<div class="row"><span>格桑花微距 / 返回原位</span><span><kbd>L</kbd></span></div>
+<div class="row"><span>固定天色 / 配乐 / 全屏 / 暂停</span><span><kbd>T</kbd><kbd>J</kbd><kbd>F</kbd><kbd>P</kbd></span></div>
+<p>B 打开机位，1–9 直达。按 K 留影，保存的照片会自动隐藏界面。N 切换云量，M 开关风声，E、Q 也可升降。按 − 或 + 调整雪面高光，0 恢复。按 I 或 Esc 退出沉浸。</p></div>
+<div id="touchInfo"><p><span id="touchScheme"></span>双箭头加速。滑动画面环顾，双击暂停。点鹰图标隐藏雄鹰，点眼睛进入沉浸模式，轻点画面退出。</p></div>
+<details><summary>地形数据与建模说明</summary>
+<p>以<a target="_blank" href="https://registry.opendata.aws/copernicus-dem/"> Copernicus GLO-30 </a>约 30 米采样的高程网格构建约 69 × 79 公里山地。东西、南北与垂直方向使用相同的距离比例。可飞范围在地图边缘内侧。</p>
+<p>原始网格缺失真实峰尖。以<a target="_blank" href="https://www.himalayanclub.org/hj/50/12/the-first-ascent-of-namcha-barwa/">首登队报告</a>的北纬 29°37′51″、东经 95°03′31″为中心，按<a target="_blank" href="https://www.linzhi.gov.cn/linzhi/zmlz/201812/28aa35ef0a164fb8a584b129ae6b0911.shtml">林芝市公布的 7,782 米</a>重建峰尖，向相邻山脊插值衔接，并平滑局部陡跳。顶峰附近数公里内为近似复原。雪峰局部网格细分至约 7 米，微地形与纹理由建模补充。雪层、岩壁、云雾和光照为模拟效果，江水沿谷底高程推算。花海与桃林为按坡度、海拔和距江远近布置的春季景观。巡航速度为观景而设。昼夜按春日太阳轨迹加速模拟，月相和星空为艺术表现，显示的是场景时间。配乐《隔江相望》和《云上之境》为本场景创作。</p>
+<p>地表积雪、植被与裸岩分布参考<a target="_blank" href="https://registry.opendata.aws/sentinel-2-l2a-cogs/"> Sentinel-2 多光谱影像</a>，岩壁细节使用<a target="_blank" href="https://polyhaven.com/license"> Poly Haven 的 CC0 材质</a>。加拉白垒的峰顶按约 7,294 米补形。此场景用于观景。</p>
+<small lang="en">Contains modified Copernicus Sentinel data (2023, 2024).</small>
+<small>Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Rendered with Three.js (MIT).</small>
+</details></dialog>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ --></html>
